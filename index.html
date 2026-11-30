@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>달빛마을 촌장 - 감염병 대응 이야기 게임</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="intro" class="screen" hidden>
+      <div id="intro-stage">
+        <div id="intro-chief"></div>
+        <div id="bubble" title="눌러서 다음으로">
+          <p id="bubble-text"></p>
+          <div id="bubble-bar"><span id="intro-count"></span>
+            <span><button id="intro-skip" class="ghost">건너뛰기</button> <button id="intro-next" class="primary">다음 ▶</button></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="screen" hidden>
+      <div id="start-head"><div id="start-chief"></div><div id="start-bubble">어떤 이야기로 시작해 볼텐가?<br>마음 편한 난이도부터 골라 보게.</div></div>
+      <h1>🌙 달빛마을 촌장</h1>
+      <p class="lead">어느 날 마을에 원인 모를 열병이 번지기 시작했어요. 당신은 이 마을의 촌장입니다.<br>
+        한정된 <b>예산</b>으로 마스크, 거리두기, 환기, 격리, 병상, 백신을 골라 <b>한 명도 잃지 않고</b> 40주를 버텨 주세요.</p>
+      <h2>난이도를 고르세요</h2>
+      <div id="diff-cards"></div>
+      <p class="small">매 2주마다 이야기 속 사건이 일어나고, 선택에 따라 결과가 달라져요. 끝나면 점수와 함께 놓친 점을 감염병 모델 원리로 설명해 드려요.</p>
+    </section>
+
+    <section id="game" class="screen" hidden>
+      <header id="topbar"></header>
+      <div id="cols">
+        <div id="leftcol">
+          <article id="story"></article>
+          <div id="hint" hidden></div>
+          <canvas id="chart" width="640" height="300"></canvas>
+          <div id="dotbox">
+            <h3>마을 주민 2,000명의 상태 <small>(점 1개 = 1명)</small></h3>
+            <canvas id="dots" width="640" height="140"></canvas>
+            <div id="legend"></div>
+          </div>
+          <div id="log"></div>
+        </div>
+        <aside id="rightcol">
+          <h3>정책 선택 <span id="weekly"></span></h3>
+          <div id="policies"></div>
+          <div id="notice"></div>
+          <button id="next" class="primary">2주 진행 ▶</button>
+          <button id="quit" class="ghost">처음으로</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="result" class="screen" hidden></section>
+  </main>
+  <script src="config.js"></script>
+  <script src="model.js"></script>
+  <script src="game.js"></script>
+  <script src="story.js"></script>
+  <script src="chart.js"></script>
+  <script src="dots.js"></script>
+  <script src="result.js"></script>
+  <script src="resultview.js"></script>
+  <script src="intro.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
